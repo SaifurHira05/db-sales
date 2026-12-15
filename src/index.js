@@ -40,14 +40,17 @@ const layout = (body) => `
   </html>
 `
 
-// main page route: you will edit this line often
 // READ: one page with the form and every row
 app.get('/', async (c) => {
-     <table>
-      <tr><th>date</th><th>amount</th><th></th></tr>
-      ${trs}
-    </table>
-  // (7) the total query goes here
+  const rows = await sql`SELECT to_char(sale_date, 'YYYY-MM-DD') AS sale_date,
+                         amount FROM sales ORDER BY sale_date DESC`
+  const trs = rows.map(r => `
+    <tr>
+      <td>${r.sale_date}</td>
+      <td>$${r.amount}</td>
+      <!-- (6) the delete button goes here -->
+    </tr>
+  `).join('')
   return c.html(layout(`
     <form method="post" action="/add">
       <input type="date" name="sale_date" required />
@@ -55,24 +58,12 @@ app.get('/', async (c) => {
              placeholder="amount" required />
       <button>add</button>
     </form>
-    const rows = await sql`SELECT to_char(sale_date, 'YYYY-MM-DD') AS sale_date,
-                         amount FROM sales ORDER BY sale_date DESC`
-  const trs = rows.map(r => `
-    <tr>
-      <td>${r.sale_date}</td>
-      <td>$${r.amount}</td>
-      <td>
-        <form method="post" action="/delete">
-          <input type="hidden" name="sale_date" value="${r.sale_date}" />
-          <button>delete</button>
-        </form>
-      </td>
-    </tr>
-  `).join('')
-    <!-- (7) the Total sales line goes here -->
+
+    <table>
+      <tr><th>date</th><th>amount</th><th></th></tr>
+      ${trs}
+    </table>
   `))
 })
-// (8) the add route goes here
-// (9) the delete route goes here
 
 export default app
