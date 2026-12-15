@@ -74,4 +74,14 @@ app.get('/', async (c) => {
   `))
 })
 
+// CREATE / UPDATE: the date is the primary key,
+// so re-entering a day replaces its amount
+app.post('/add', async (c) => {
+  const body = await c.req.parseBody()
+  await sql`INSERT INTO sales (sale_date, amount)
+            VALUES (${body.sale_date}, ${body.amount})
+            ON CONFLICT (sale_date) DO UPDATE SET amount = EXCLUDED.amount`
+  return c.redirect('/')
+})
+
 export default app
