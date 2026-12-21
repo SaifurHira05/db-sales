@@ -57,7 +57,12 @@ app.get('/', async (c) => {
       <td>${r.disb_date}</td>
       <td>${r.account_name}</td>
       <td>$${r.amount}</td>
-      <!-- (7) the delete button goes here -->
+      <td>
+        <form method="post" action="/delete">
+          <input type="hidden" name="disb_id" value="${r.disb_id}" />
+          <button>delete</button>
+        </form>
+      </td>
     </tr>
   `).join('')
   return c.html(layout(`
