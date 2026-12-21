@@ -35,7 +35,7 @@ const layout = (body) => `
     </head>
     <body>
       <h1>Cash Disbursements Journal</h1>
-      <p><a href="https://YOUR-SALES-URL.vercel.app" style="color: yellow">Daily Sales Register</a></p>
+      <p><a href="https://db-sales-ruby.vercel.app/" style="color: yellow">Daily Sales Register</a></p>
       ${body}
     </body>
   </html>
